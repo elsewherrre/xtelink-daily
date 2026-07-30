@@ -224,7 +224,7 @@ def main():
     desc = "\n".join(parts)
     item = build_item(f"{cn_name} {ds}", f"/img/movie_{ds}.jpg", desc,
                       length=os.path.getsize(out_img))
-    rss = build_rss("每日电影台词海报", "每天一张电影台词海报，推送到悦星瞳X3", [item])
+    rss = build_rss("每日电影台词海报", "每天一张电影台词海报，推送到悦星瞳X3", [item], self_name="movie.xml")
     with open(os.path.join(PUB, "movie.xml"), "w", encoding="utf-8") as f:
         f.write(rss)
     print("  feed ->", os.path.join(PUB, "movie.xml"))

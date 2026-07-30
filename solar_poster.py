@@ -209,7 +209,7 @@ def main():
     desc = "今日太阳系距离：" + "、".join([f"{r['name']}{r['dist']}" for r in rows[:4]]) + "……"
     item = build_item(f"太阳系距离看板 {ds}", f"/img/solar_{ds}.jpg", desc,
                       length=os.path.getsize(out_img))
-    rss = build_rss("每日太阳系距离看板", "太阳系简笔图、我的位置与到各行星距离/耗时，推送到悦星瞳X3", [item])
+    rss = build_rss("每日太阳系距离看板", "太阳系简笔图、我的位置与到各行星距离/耗时，推送到悦星瞳X3", [item], self_name="solar.xml")
     with open(os.path.join(PUB, "solar.xml"), "w", encoding="utf-8") as f:
         f.write(rss)
     print("solar feed ->", os.path.join(PUB, "solar.xml"))

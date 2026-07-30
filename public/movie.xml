@@ -1,18 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>每日电影台词海报</title>
     <link>https://elsewherrre.github.io/xtelink-daily</link>
+    <atom:link href="https://elsewherrre.github.io/xtelink-daily/movie.xml" rel="self" type="application/rss+xml"/>
     <description>每天一张电影台词海报，推送到悦星瞳X3</description>
-    <language>zh-cn</language>
-    <lastBuildDate>Thu, 30 Jul 2026 08:14:09 +0000</lastBuildDate>
+    <language>zh-CN</language>
+    <pubDate>Thu, 30 Jul 2026 08:20:33 +0000</pubDate>
+    <lastBuildDate>Thu, 30 Jul 2026 08:20:33 +0000</lastBuildDate>
     <item>
       <title>阿甘正传 2026-07-30</title>
       <link>https://elsewherrre.github.io/xtelink-daily</link>
       <guid isPermaLink="false">https://elsewherrre.github.io/xtelink-daily/img/movie_2026-07-30.jpg</guid>
-      <pubDate>Thu, 30 Jul 2026 08:14:09 +0000</pubDate>
+      <pubDate>Thu, 30 Jul 2026 08:20:33 +0000</pubDate>
       <enclosure url="https://elsewherrre.github.io/xtelink-daily/img/movie_2026-07-30.jpg" length="68041" type="image/jpeg"/>
-      <description><![CDATA[<img src="https://elsewherrre.github.io/xtelink-daily/img/movie_2026-07-30.jpg"/><p>EN: That's good. One less thing.<br/>关键词: Thing</p>]]></description>
+      <description>&lt;img src=&quot;https://elsewherrre.github.io/xtelink-daily/img/movie_2026-07-30.jpg&quot;/&gt;&lt;p&gt;EN: That's good. One less thing.&lt;br/&gt;关键词: Thing&lt;/p&gt;</description>
     </item>
   </channel>
 </rss>

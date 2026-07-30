@@ -78,13 +78,19 @@ def season_north(d=None):
     return "秋季"
 
 
+# 模板结构对齐国内可用的成功案例（少数派 https://sspai.com/feed）：
+# - 带 atom 命名空间与 atom:link self
+# - channel 级 pubDate
+# - description 用转义 HTML（非 CDATA——简陋解析器常不认 CDATA）
 RSS_CHANNEL = """<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>{title}</title>
     <link>{link}</link>
+    <atom:link href="{self_url}" rel="self" type="application/rss+xml"/>
     <description>{description}</description>
-    <language>zh-cn</language>
+    <language>zh-CN</language>
+    <pubDate>{build}</pubDate>
     <lastBuildDate>{build}</lastBuildDate>
 {items}
   </channel>
@@ -96,24 +102,34 @@ RSS_ITEM = """    <item>
       <guid isPermaLink="false">{guid}</guid>
       <pubDate>{pub}</pubDate>
       <enclosure url="{img}" length="{length}" type="image/jpeg"/>
-      <description><![CDATA[<img src="{img}"/><p>{desc}</p>]]></description>
+      <description>{desc}</description>
     </item>"""
 
 
-def build_rss(title, description, items, link=None):
+def xml_escape(s):
+    return (s or "").replace("&", "&amp;").replace("<", "&lt;") \
+                    .replace(">", "&gt;").replace('"', "&quot;")
+
+
+def build_rss(title, description, items, link=None, self_name=None):
     link = link or BASE_URL
-    return RSS_CHANNEL.format(title=title, link=link, description=description,
+    self_url = link.rstrip("/") + "/" + (self_name or "feed.xml")
+    return RSS_CHANNEL.format(title=xml_escape(title), link=link,
+                              self_url=self_url,
+                              description=xml_escape(description),
                               build=rfc822(), items="\n".join(items))
 
 
 def build_item(title, img_rel, desc, guid=None, length=0, link=None):
-    """img_rel: 以 / 开头的相对路径或完整 http URL；输出一律为绝对 URL。"""
+    """img_rel: 以 / 开头的相对路径或完整 http URL；输出一律为绝对 URL。
+    description 输出转义 HTML（对齐 sspai 成功案例），含 img 标签。"""
     link = link or BASE_URL
     if img_rel.startswith("http"):
         img = img_rel
     else:
         img = BASE_URL.rstrip("/") + img_rel
     guid = guid or img
-    desc = (desc or "").replace("\n", "<br/>")
-    return RSS_ITEM.format(title=title, link=link, pub=rfc822(), img=img,
-                           desc=desc, guid=guid, length=length)
+    desc_html = '<img src="%s"/><p>%s</p>' % (img, (desc or "").replace("\n", "<br/>"))
+    return RSS_ITEM.format(title=xml_escape(title), link=link, pub=rfc822(),
+                           img=img, desc=xml_escape(desc_html),
+                           guid=guid, length=length)

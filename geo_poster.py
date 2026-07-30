@@ -166,7 +166,7 @@ def main():
     desc = f"气压带风带当前季节偏移：太阳直射点纬度 {dec:+.1f}°。今日知识：{know}"
     item = build_item(f"地理气候看板 {ds}", f"/img/geo_{ds}.jpg", desc,
                       length=os.path.getsize(out_img))
-    rss = build_rss("每日地理气候看板", "全球气压带风带、地区云图与气候知识，推送到悦星瞳X3", [item])
+    rss = build_rss("每日地理气候看板", "全球气压带风带、地区云图与气候知识，推送到悦星瞳X3", [item], self_name="geo.xml")
     with open(os.path.join(PUB, "geo.xml"), "w", encoding="utf-8") as f:
         f.write(rss)
     print("geo feed ->", os.path.join(PUB, "geo.xml"))

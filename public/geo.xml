@@ -1,18 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>每日地理气候看板</title>
     <link>https://elsewherrre.github.io/xtelink-daily</link>
+    <atom:link href="https://elsewherrre.github.io/xtelink-daily/geo.xml" rel="self" type="application/rss+xml"/>
     <description>全球气压带风带、地区云图与气候知识，推送到悦星瞳X3</description>
-    <language>zh-cn</language>
-    <lastBuildDate>Thu, 30 Jul 2026 08:14:10 +0000</lastBuildDate>
+    <language>zh-CN</language>
+    <pubDate>Thu, 30 Jul 2026 08:20:36 +0000</pubDate>
+    <lastBuildDate>Thu, 30 Jul 2026 08:20:36 +0000</lastBuildDate>
     <item>
       <title>地理气候看板 2026-07-30</title>
       <link>https://elsewherrre.github.io/xtelink-daily</link>
       <guid isPermaLink="false">https://elsewherrre.github.io/xtelink-daily/img/geo_2026-07-30.jpg</guid>
-      <pubDate>Thu, 30 Jul 2026 08:14:10 +0000</pubDate>
+      <pubDate>Thu, 30 Jul 2026 08:20:36 +0000</pubDate>
       <enclosure url="https://elsewherrre.github.io/xtelink-daily/img/geo_2026-07-30.jpg" length="93495" type="image/jpeg"/>
-      <description><![CDATA[<img src="https://elsewherrre.github.io/xtelink-daily/img/geo_2026-07-30.jpg"/><p>气压带风带当前季节偏移：太阳直射点纬度 +18.4°。今日知识：副热带高压控制下，空气下沉增温，所以夏季长江中下游的伏旱往往晴朗少雨、高温闷热。</p>]]></description>
+      <description>&lt;img src=&quot;https://elsewherrre.github.io/xtelink-daily/img/geo_2026-07-30.jpg&quot;/&gt;&lt;p&gt;气压带风带当前季节偏移：太阳直射点纬度 +18.4°。今日知识：副热带高压控制下，空气下沉增温，所以夏季长江中下游的伏旱往往晴朗少雨、高温闷热。&lt;/p&gt;</description>
     </item>
   </channel>
 </rss>
