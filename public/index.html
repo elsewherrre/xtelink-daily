@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XTEINK 每日看板 · 悦星瞳 X3 RSS 源</title>
+<style>
+:root{--bg:#0d1117;--panel:#151b22;--line:#2a323d;--txt:#e6e9ee;--mut:#9aa4b2;--green:#7fb069;--green-d:#4f7a3a;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;padding:40px 24px;max-width:960px;margin:0 auto}
+h1{font-size:26px;font-weight:600}
+.sub{color:var(--mut);font-size:14px;margin-top:6px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;margin:16px 0}
+.card h2{font-size:16px;color:var(--green);margin-bottom:8px}
+.card p{font-size:13px;color:var(--mut);margin:4px 0}
+.card a{color:var(--green);font-size:13px;word-break:break-all}
+.card img{max-width:100%;border-radius:8px;margin-top:10px;border:1px solid var(--line)}
+.tag{display:inline-block;font-size:12px;color:var(--green);border:1px solid var(--green-d);border-radius:20px;padding:2px 10px;margin:10px 8px 0 0}
+.footer{margin-top:40px;font-size:12px;color:var(--mut);border-top:1px solid var(--line);padding-top:14px}
+</style>
+</head>
+<body>
+<h1>XTEINK 每日看板</h1>
+<div class="sub">悦星瞳 X3 · 三个独立 RSS 订阅源 · 公网部署</div>
+<span class="tag">电影台词</span><span class="tag">地理气候</span><span class="tag">太阳系距离</span>
+
+<div class="card">
+  <h2>1. 每日电影台词海报</h2>
+  <p>网络自动抓取电影英文台词 + 中文翻译 + 电影海报，按句义提取一个关键词放大。</p>
+  <p>RSS：<a href="movie.xml" id="m">movie.xml</a></p>
+  <p><img src="img/movie_2026-07-29.jpg" alt="今日电影海报"/></p>
+</div>
+
+<div class="card">
+  <h2>2. 每日地理气候看板</h2>
+  <p>程序化生成全球气压带风带当前位置 + NOAA GIBS 真实卫星云图（深圳附近）+ 专业气候知识。</p>
+  <p>RSS：<a href="geo.xml" id="g">geo.xml</a></p>
+  <p><img src="img/geo_2026-07-29.jpg" alt="今日地理看板"/></p>
+</div>
+
+<div class="card">
+  <h2>3. 每日太阳系距离看板</h2>
+  <p>太阳系简笔平面图（标"我"在地球圈上的位置）+ 到各行星距离 + 走路/骑车/开车/火箭耗时。</p>
+  <p>RSS：<a href="solar.xml" id="s">solar.xml</a></p>
+  <p><img src="img/solar_2026-07-29.jpg" alt="今日太阳系看板"/></p>
+</div>
+
+<div class="footer">
+  把上方 RSS 链接填入悦星瞳 X3「视界」的「新建订阅源」即可订阅。每日定时重新生成内容后，X3 会按自己的刷新节奏拉取最新看板。
+</div>
+
+<script>
+// 把当前域名拼成完整 RSS 链接，方便复制
+['m','g','s'].forEach(function(id, i){
+  var el = document.getElementById(id);
+  var name = ['movie.xml','geo.xml','solar.xml'][i];
+  el.textContent = location.origin + location.pathname.replace(/index\.html$/,'') + name;
+});
+</script>
+</body>
+</html>

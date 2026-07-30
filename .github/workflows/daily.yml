@@ -1,0 +1,50 @@
+name: daily-feeds
+
+on:
+  schedule:
+    - cron: "30 22 * * *"   # 每天 UTC 22:30 = 北京时间 06:30
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install fonts & deps
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q fonts-noto-cjk
+          pip install Pillow requests
+
+      - name: Generate feeds
+        env:
+          NO_PROXY_ENV: "1"
+        run: |
+          python movie_poster.py
+          python geo_poster.py
+          python solar_poster.py
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

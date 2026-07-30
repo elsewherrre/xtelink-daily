@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>每日太阳系距离看板</title>
+    <link>https://elsewherrre.github.io/xtelink-daily</link>
+    <description>太阳系简笔图、我的位置与到各行星距离/耗时，推送到悦星瞳X3</description>
+    <language>zh-cn</language>
+    <lastBuildDate>Thu, 30 Jul 2026 08:14:10 +0000</lastBuildDate>
+    <item>
+      <title>太阳系距离看板 2026-07-30</title>
+      <link>https://elsewherrre.github.io/xtelink-daily</link>
+      <guid isPermaLink="false">https://elsewherrre.github.io/xtelink-daily/img/solar_2026-07-30.jpg</guid>
+      <pubDate>Thu, 30 Jul 2026 08:14:10 +0000</pubDate>
+      <enclosure url="https://elsewherrre.github.io/xtelink-daily/img/solar_2026-07-30.jpg" length="77893" type="image/jpeg"/>
+      <description><![CDATA[<img src="https://elsewherrre.github.io/xtelink-daily/img/solar_2026-07-30.jpg"/><p>今日太阳系距离：水星1.3亿 km、金星2.3亿 km、地球0、火星2.9亿 km……</p>]]></description>
+    </item>
+  </channel>
+</rss>
