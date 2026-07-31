@@ -10,25 +10,16 @@
 
     <item>
       <title>【标题字段】X3 日程测试｜3项安排</title>
-      <link>https://cdn.jsdelivr.net/gh/elsewherrre/xtelink-daily@main/x3-rss-test/link-test.html</link>
-      <guid isPermaLink="false">x3-field-test-primary-v2</guid>
+      <link>https://cdn.jsdelivr.net/gh/elsewherrre/xtelink-daily@main/article.txt?v=4</link>
+      <guid isPermaLink="false">x3-field-test-primary-v4</guid>
       <pubDate>Fri, 31 Jul 2026 04:00:00 GMT</pubDate>
       <description><![CDATA[【摘要字段】如果你看到这句话，说明视界会显示 description。09:30 项目周会；14:00 牙医复诊；19:30 夜跑。]]></description>
-      <content:encoded><![CDATA[
-        <h1>【完整正文字段】7月31日｜星期五</h1>
-        <p><strong>3项安排 · 首项 09:30</strong></p>
-        <p>09:30｜项目周会<br/>腾讯会议 · 60分钟</p>
-        <p>14:00｜牙医复诊<br/>瑞金二路 · 45分钟</p>
-        <p>19:30｜夜跑<br/>世纪公园 · 5公里</p>
-        <hr/>
-        <p>明日：2项安排<br/>更新于 12:00</p>
-      ]]></content:encoded>
     </item>
 
     <item>
       <title>第二条：纯文本兼容测试</title>
       <link>https://github.com/elsewherrre/xtelink-daily</link>
-      <guid isPermaLink="false">x3-field-test-plain-v2</guid>
+      <guid isPermaLink="false">x3-field-test-plain-v4</guid>
       <pubDate>Fri, 31 Jul 2026 03:59:00 GMT</pubDate>
       <description>如果你能翻到这里，说明视界支持同一订阅源中的多个条目。此条不含复杂 HTML。</description>
     </item>
